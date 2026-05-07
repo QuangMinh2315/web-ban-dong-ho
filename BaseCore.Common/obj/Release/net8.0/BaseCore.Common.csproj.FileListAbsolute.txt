@@ -1,0 +1,13 @@
+C:\PROJECTS\basecore\BaseCore.Common\bin\Release\net8.0\BaseCore.Common.deps.json
+C:\PROJECTS\basecore\BaseCore.Common\bin\Release\net8.0\BaseCore.Common.dll
+C:\PROJECTS\basecore\BaseCore.Common\bin\Release\net8.0\BaseCore.Common.pdb
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\BaseCore.Common.csproj.AssemblyReference.cache
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\BaseCore.Common.GeneratedMSBuildEditorConfig.editorconfig
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\BaseCore.Common.AssemblyInfoInputs.cache
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\BaseCore.Common.AssemblyInfo.cs
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\BaseCore.Common.csproj.CoreCompileInputs.cache
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\BaseCore.Common.sourcelink.json
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\BaseCore.Common.dll
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\refint\BaseCore.Common.dll
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\BaseCore.Common.pdb
+C:\PROJECTS\basecore\BaseCore.Common\obj\Release\net8.0\ref\BaseCore.Common.dll

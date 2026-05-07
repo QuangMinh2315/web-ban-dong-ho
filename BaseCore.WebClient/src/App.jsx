@@ -10,6 +10,8 @@ import Products from './pages/Products';
 import Users from './pages/Users';
 import Categories from './pages/Categories';
 import Shop from './pages/Shop';
+import ProductDetail from './pages/ProductDetail';
+import Checkout from './pages/Checkout';
 import MyOrders from './pages/MyOrders';
 import Manufacturers from './pages/Manufacturers';
 import Bills from './pages/Bills';
@@ -29,7 +31,7 @@ const PublicRoute = ({ children }) => {
     }
 
     if (isAuthenticated) {
-        return <Navigate to="/" replace />;
+        return <Navigate to="/shop" replace />;
     }
 
     return children;
@@ -57,6 +59,26 @@ function AppRoutes() {
                 }
             />
             <Route
+                path="/shop/products/:id"
+                element={
+                    <ProtectedRoute>
+                        <MainLayout>
+                            <ProductDetail />
+                        </MainLayout>
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/checkout"
+                element={
+                    <ProtectedRoute>
+                        <MainLayout>
+                            <Checkout />
+                        </MainLayout>
+                    </ProtectedRoute>
+                }
+            />
+            <Route
                 path="/my-orders"
                 element={
                     <ProtectedRoute>
@@ -68,8 +90,12 @@ function AppRoutes() {
             />
             <Route
                 path="/"
+                element={<Navigate to="/shop" replace />}
+            />
+            <Route
+                path="/dashboard"
                 element={
-                    <ProtectedRoute>
+                    <ProtectedRoute adminOnly={true}>
                         <MainLayout>
                             <Dashboard />
                         </MainLayout>
@@ -79,7 +105,7 @@ function AppRoutes() {
             <Route
                 path="/products"
                 element={
-                    <ProtectedRoute>
+                    <ProtectedRoute adminOnly={true}>
                         <MainLayout>
                             <Products />
                         </MainLayout>
@@ -89,7 +115,7 @@ function AppRoutes() {
             <Route
                 path="/categories"
                 element={
-                    <ProtectedRoute>
+                    <ProtectedRoute adminOnly={true}>
                         <MainLayout>
                             <Categories />
                         </MainLayout>
@@ -126,7 +152,7 @@ function AppRoutes() {
                     </ProtectedRoute>
                 }
             />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<Navigate to="/shop" replace />} />
         </Routes>
     );
 }

@@ -1,6 +1,6 @@
 is_global = true
 build_property.RootNamespace = Test
-build_property.ProjectDir = C:\Users\pc\Downloads\BaseCore\BaseCore\Test\
+build_property.ProjectDir = C:\PROJECTS\basecore\Test\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.CsWinRTUseWindowsUIXamlProjections = false

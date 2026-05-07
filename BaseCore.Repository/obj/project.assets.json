@@ -1064,22 +1064,6 @@
           "lib/netstandard2.0/Mono.TextTemplating.dll": {}
         }
       },
-      "MySqlConnector/2.3.5": {
-        "type": "package",
-        "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "7.0.1"
-        },
-        "compile": {
-          "lib/net8.0/MySqlConnector.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net8.0/MySqlConnector.dll": {
-            "related": ".xml"
-          }
-        }
-      },
       "Newtonsoft.Json/13.0.3": {
         "type": "package",
         "compile": {
@@ -1105,23 +1089,6 @@
         },
         "runtime": {
           "lib/net5.0/Pipelines.Sockets.Unofficial.dll": {
-            "related": ".xml"
-          }
-        }
-      },
-      "Pomelo.EntityFrameworkCore.MySql/8.0.0": {
-        "type": "package",
-        "dependencies": {
-          "Microsoft.EntityFrameworkCore.Relational": "[8.0.0, 8.0.999]",
-          "MySqlConnector": "2.3.5"
-        },
-        "compile": {
-          "lib/net8.0/Pomelo.EntityFrameworkCore.MySql.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net8.0/Pomelo.EntityFrameworkCore.MySql.dll": {
             "related": ".xml"
           }
         }
@@ -3677,35 +3644,6 @@
         "mono.texttemplating.nuspec"
       ]
     },
-    "MySqlConnector/2.3.5": {
-      "sha512": "AmEfUPkFl+Ev6jJ8Dhns3CYHBfD12RHzGYWuLt6DfG6/af6YvOMyPz74ZPPjBYQGRJkumD2Z48Kqm8s5DJuhLA==",
-      "type": "package",
-      "path": "mysqlconnector/2.3.5",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "README.md",
-        "lib/net462/MySqlConnector.dll",
-        "lib/net462/MySqlConnector.xml",
-        "lib/net471/MySqlConnector.dll",
-        "lib/net471/MySqlConnector.xml",
-        "lib/net48/MySqlConnector.dll",
-        "lib/net48/MySqlConnector.xml",
-        "lib/net6.0/MySqlConnector.dll",
-        "lib/net6.0/MySqlConnector.xml",
-        "lib/net7.0/MySqlConnector.dll",
-        "lib/net7.0/MySqlConnector.xml",
-        "lib/net8.0/MySqlConnector.dll",
-        "lib/net8.0/MySqlConnector.xml",
-        "lib/netstandard2.0/MySqlConnector.dll",
-        "lib/netstandard2.0/MySqlConnector.xml",
-        "lib/netstandard2.1/MySqlConnector.dll",
-        "lib/netstandard2.1/MySqlConnector.xml",
-        "logo.png",
-        "mysqlconnector.2.3.5.nupkg.sha512",
-        "mysqlconnector.nuspec"
-      ]
-    },
     "Newtonsoft.Json/13.0.3": {
       "sha512": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ==",
       "type": "package",
@@ -3757,21 +3695,6 @@
         "lib/netstandard2.1/Pipelines.Sockets.Unofficial.xml",
         "pipelines.sockets.unofficial.2.2.8.nupkg.sha512",
         "pipelines.sockets.unofficial.nuspec"
-      ]
-    },
-    "Pomelo.EntityFrameworkCore.MySql/8.0.0": {
-      "sha512": "wEzKTeYCs/+cGSpT5zE8UrKkJyqpJ24yBufthDoCWUhpCCYUIsMKeX4fvaYcm9mbkfHP2dZ+p6V+ZKTAZ3hXRQ==",
-      "type": "package",
-      "path": "pomelo.entityframeworkcore.mysql/8.0.0",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "README.md",
-        "icon.png",
-        "lib/net8.0/Pomelo.EntityFrameworkCore.MySql.dll",
-        "lib/net8.0/Pomelo.EntityFrameworkCore.MySql.xml",
-        "pomelo.entityframeworkcore.mysql.8.0.0.nupkg.sha512",
-        "pomelo.entityframeworkcore.mysql.nuspec"
       ]
     },
     "SharpCompress/0.30.1": {
@@ -5012,29 +4935,30 @@
       "BaseCore.Libs >= 1.0.0",
       "Microsoft.EntityFrameworkCore >= 8.0.8",
       "Microsoft.EntityFrameworkCore.Design >= 8.0.8",
-      "Microsoft.EntityFrameworkCore.SqlServer >= 8.0.8",
-      "MongoDB.Driver >= 2.23.1",
-      "Pomelo.EntityFrameworkCore.MySql >= 8.0.0"
+      "Microsoft.EntityFrameworkCore.SqlServer >= 8.0.8"
     ]
   },
   "packageFolders": {
-    "C:\\Users\\ADMIN\\.nuget\\packages\\": {},
+    "C:\\Users\\lenovo\\.nuget\\packages\\": {},
+    "C:\\Program Files\\DevExpress 25.1\\Components\\Offline Packages": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Repository\\BaseCore.Repository.csproj",
+      "projectUniqueName": "C:\\PROJECTS\\basecore\\BaseCore.Repository\\BaseCore.Repository.csproj",
       "projectName": "BaseCore.Repository",
-      "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Repository\\BaseCore.Repository.csproj",
-      "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Repository\\obj\\",
+      "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.Repository\\BaseCore.Repository.csproj",
+      "packagesPath": "C:\\Users\\lenovo\\.nuget\\packages\\",
+      "outputPath": "C:\\PROJECTS\\basecore\\BaseCore.Repository\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
+        "C:\\Program Files\\DevExpress 25.1\\Components\\Offline Packages",
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\ADMIN\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 25.1.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -5043,24 +4967,24 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
+        "C:\\Program Files\\DevExpress 25.1\\Components\\System\\Components\\Packages": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Common\\BaseCore.Common.csproj": {
-              "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Common\\BaseCore.Common.csproj"
+            "C:\\PROJECTS\\basecore\\BaseCore.Common\\BaseCore.Common.csproj": {
+              "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.Common\\BaseCore.Common.csproj"
             },
-            "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.DTO\\BaseCore.DTO.csproj": {
-              "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.DTO\\BaseCore.DTO.csproj"
+            "C:\\PROJECTS\\basecore\\BaseCore.DTO\\BaseCore.DTO.csproj": {
+              "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.DTO\\BaseCore.DTO.csproj"
             },
-            "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Entities\\BaseCore.Entities.csproj": {
-              "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Entities\\BaseCore.Entities.csproj"
+            "C:\\PROJECTS\\basecore\\BaseCore.Entities\\BaseCore.Entities.csproj": {
+              "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.Entities\\BaseCore.Entities.csproj"
             },
-            "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Libs\\BaseCore.Libs.csproj": {
-              "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Libs\\BaseCore.Libs.csproj"
+            "C:\\PROJECTS\\basecore\\BaseCore.Libs\\BaseCore.Libs.csproj": {
+              "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.Libs\\BaseCore.Libs.csproj"
             }
           }
         }
@@ -5094,14 +5018,6 @@
           "Microsoft.EntityFrameworkCore.SqlServer": {
             "target": "Package",
             "version": "[8.0.8, )"
-          },
-          "MongoDB.Driver": {
-            "target": "Package",
-            "version": "[2.23.1, )"
-          },
-          "Pomelo.EntityFrameworkCore.MySql": {
-            "target": "Package",
-            "version": "[8.0.0, )"
           }
         },
         "imports": [
@@ -5120,7 +5036,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

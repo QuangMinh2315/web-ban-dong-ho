@@ -19,7 +19,7 @@ const Login = () => {
         const result = await login(username, password);
 
         if (result.success) {
-            navigate('/');
+            navigate('/shop');
         } else {
             setError(result.message);
         }
@@ -93,6 +93,12 @@ const Login = () => {
                                 <span className="spinner-border spinner-border-sm"></span>
                             ) : 'Đăng nhập hệ thống'}
                         </button>
+                                            <div className="text-center mt-3">
+                        <span>Chưa có tài khoản? </span>
+                        <a href="/register" className="text-primary">
+                            Đăng ký
+                        </a>
+                    </div>
                     </form>
                 </div>
             </div>

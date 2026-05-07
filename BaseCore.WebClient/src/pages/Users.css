@@ -1,0 +1,65 @@
+.users-page .users-modal {
+    padding: 0 12px;
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 76px;
+}
+
+.users-page .users-modal-dialog {
+    margin: 0 auto;
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+}
+
+.users-page .users-modal .modal-content {
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.users-page .users-modal .modal-header {
+    flex-shrink: 0;
+    border-bottom: 1px solid #dee2e6;
+    padding: 1rem;
+    background: #fff;
+}
+
+.users-page .users-modal form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.users-page .users-modal .modal-body {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 200px;
+    padding: 1rem;
+}
+
+.users-page .users-modal .modal-footer {
+    flex-shrink: 0;
+    border-top: 1px solid #dee2e6;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.users-page .users-modal .btn {
+    min-width: 100px;
+    padding: 0.5rem 1rem;
+}
+
+@media (max-width: 576px) {
+    .users-page .users-modal-dialog {
+        margin: 64px auto 16px;
+    }
+}

@@ -1,12 +1,18 @@
--- Fix migrations history
-INSERT INTO __EFMigrationsHistory (MigrationId, ProductVersion)
-VALUES ('20260318073813_InitialDatabase', '8.0.0')
-ON DUPLICATE KEY UPDATE ProductVersion = '8.0.0';
+-- SQL Server diagnostics for BaseCore Sales.
+-- This project currently creates schema with EF Core EnsureCreated(),
+-- so __EFMigrationsHistory may not exist unless you later switch to migrations.
 
--- Verify tables exist
-SHOW TABLES LIKE 'Orders';
-SHOW TABLES LIKE 'OrderDetails';
+USE basecoresales;
+GO
 
--- Check Orders table structure
-DESCRIBE Orders;
-DESCRIBE OrderDetails;
+SELECT TABLE_NAME
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_TYPE = 'BASE TABLE'
+  AND TABLE_NAME IN ('Orders', 'OrderDetails', 'Products', 'Categories');
+GO
+
+SELECT COLUMN_NAME, DATA_TYPE, IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME IN ('Orders', 'OrderDetails')
+ORDER BY TABLE_NAME, ORDINAL_POSITION;
+GO

@@ -1,51 +1,54 @@
-using MongoDB.Driver;
 using BaseCore.Entities;
 using BaseCore.Repository;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace BaseCore.Services
 {
     public class CategoryService : ICategoryService
     {
-        private readonly MongoDbContext _context;
+        private readonly BaseCoreDbContext _context;
 
-        public CategoryService(MongoDbContext context)
+        public CategoryService(BaseCoreDbContext context)
         {
             _context = context;
         }
 
         public async Task<List<Category>> GetAllAsync()
         {
-            return await _context.Categories.Find(_ => true).ToListAsync();
+            return await _context.Categories
+                .OrderBy(c => c.Id)
+                .ToListAsync();
         }
 
         public async Task<Category> GetByIdAsync(int id)
         {
-            return await _context.Categories.Find(c => c.Id == id).FirstOrDefaultAsync();
+            return await _context.Categories.FindAsync(id);
         }
 
         public async Task<Category> CreateAsync(Category category)
         {
-            // Get next ID
-            var maxCategory = await _context.Categories
-                .Find(_ => true)
-                .SortByDescending(c => c.Id)
-                .FirstOrDefaultAsync();
-            category.Id = (maxCategory?.Id ?? 0) + 1;
-
-            await _context.Categories.InsertOneAsync(category);
+            category.Id = 0;
+            _context.Categories.Add(category);
+            await _context.SaveChangesAsync();
             return category;
         }
 
         public async Task UpdateAsync(Category category)
         {
-            await _context.Categories.ReplaceOneAsync(c => c.Id == category.Id, category);
+            _context.Categories.Update(category);
+            await _context.SaveChangesAsync();
         }
 
         public async Task DeleteAsync(int id)
         {
-            await _context.Categories.DeleteOneAsync(c => c.Id == id);
+            var category = await _context.Categories.FindAsync(id);
+            if (category == null)
+            {
+                return;
+            }
+
+            _context.Categories.Remove(category);
+            await _context.SaveChangesAsync();
         }
     }
 }

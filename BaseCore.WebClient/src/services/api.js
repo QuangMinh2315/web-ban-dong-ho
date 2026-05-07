@@ -5,9 +5,6 @@ const API_BASE_URL = '/api';
 // Create axios instance
 const api = axios.create({
     baseURL: API_BASE_URL,
-    headers: {
-        'Content-Type': 'application/json',
-    },
 });
 
 // Add token to requests
@@ -55,6 +52,11 @@ export const productApi = {
     getAll: (params) => api.get('/products', { params }),
     search: (params) => api.get('/products', { params }),
     getById: (id) => api.get(`/products/${id}`),
+    uploadImage: (file) => {
+        const formData = new FormData();
+        formData.append('image', file);
+        return api.post('/products/upload-image', formData);
+    },
     create: (data) => api.post('/products', data),
     update: (id, data) => api.put(`/products/${id}`, data),
     delete: (id) => api.delete(`/products/${id}`),

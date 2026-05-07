@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using BaseCore.Repository;
 using BaseCore.Repository.EFCore;
+using Microsoft.Extensions.FileProviders;
 using System.Text;
 using System.Text.Json.Serialization;
 
@@ -59,11 +60,12 @@ builder.Services.AddCors(options =>
     });
 });
 
-// MySQL Configuration with EF Core
-var connectionString = builder.Configuration.GetConnectionString("MySQL")
-    ?? "Server=localhost;Database=basecoresales;User=root;Password=Ab12345@;";
-builder.Services.AddDbContext<MySqlDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+// SQL Server Configuration with EF Core
+var connectionString = Environment.GetEnvironmentVariable("BASECORE_SQLSERVER")
+    ?? builder.Configuration.GetConnectionString("SqlServer")
+    ?? "Server=DESKTOP-FNMVI5L;Database=basecoresales;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=False;MultipleActiveResultSets=True;";
+builder.Services.AddDbContext<BaseCoreDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 
 // Repository Registration - Products, Categories, Orders
@@ -97,11 +99,13 @@ builder.Services.AddAuthentication(x =>
 });
 
 var app = builder.Build();
+var webRootPath = app.Environment.WebRootPath ?? Path.Combine(app.Environment.ContentRootPath, "wwwroot");
+Directory.CreateDirectory(Path.Combine(webRootPath, "uploads", "products"));
 
-// Auto migrate database
+// Auto create database and schema when running locally
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<MySqlDbContext>();
+    var db = scope.ServiceProvider.GetRequiredService<BaseCoreDbContext>();
     db.Database.EnsureCreated();
 }
 
@@ -113,6 +117,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("AllowAll");
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(webRootPath),
+    RequestPath = ""
+});
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

@@ -14,7 +14,7 @@ namespace BaseCore.Repository.EFCore
 
     public class CategoryRepositoryEF : Repository<Category>, ICategoryRepositoryEF
     {
-        public CategoryRepositoryEF(MySqlDbContext context) : base(context)
+        public CategoryRepositoryEF(BaseCoreDbContext context) : base(context)
         {
         }
 

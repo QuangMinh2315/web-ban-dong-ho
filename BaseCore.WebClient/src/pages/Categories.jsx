@@ -224,7 +224,7 @@ const Categories = () => {
 
             {/* Modal */}
             {showModal && (
-                <div className="modal fade show" style={{ display: 'block' }} tabIndex="-1">
+                <div className="modal fade show admin-form-modal" style={{ display: 'block' }} tabIndex="-1">
                     <div className="modal-dialog">
                         <div className="modal-content">
                             <div className="modal-header">

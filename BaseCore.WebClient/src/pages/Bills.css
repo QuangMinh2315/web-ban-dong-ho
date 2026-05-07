@@ -1,0 +1,46 @@
+.bills-page.content-wrapper {
+    margin-left: 0 !important;
+}
+
+.base-main .bills-page .content-header,
+.base-main .bills-page .content {
+    padding-left: 0;
+    padding-right: 12px;
+}
+
+.bills-page .container-fluid {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.bills-page .card {
+    width: 100%;
+}
+
+.bills-page .card-body {
+    overflow-x: auto;
+}
+
+.bills-page .table {
+    margin-bottom: 16px;
+    min-width: 1020px;
+}
+
+.bills-page .table th,
+.bills-page .table td {
+    vertical-align: middle;
+}
+
+.bills-page .table td:last-child,
+.bills-page .table th:last-child {
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .base-main .bills-page .content-header,
+    .base-main .bills-page .content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}

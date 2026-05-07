@@ -66,11 +66,12 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// MySQL Configuration
-var connectionString = builder.Configuration.GetConnectionString("MySQL")
-    ?? "Server=localhost;Port=3306;Database=basecoresales;User=root;Password=Ab12345@;";
-builder.Services.AddDbContext<MySqlDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+// SQL Server Configuration
+var connectionString = Environment.GetEnvironmentVariable("BASECORE_SQLSERVER")
+    ?? builder.Configuration.GetConnectionString("SqlServer")
+    ?? "Server=DESKTOP-FNMVI5L;Database=basecoresales;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=False;MultipleActiveResultSets=True;";
+builder.Services.AddDbContext<BaseCoreDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 // DI for Authentication Services and Repositories only
 builder.Services.AddScoped<IUserService, UserService>();
@@ -98,10 +99,10 @@ builder.Services.AddAuthentication(x =>
 
 var app = builder.Build();
 
-// Seed admin user in MySQL
+// Seed admin user
 using (var scope = app.Services.CreateScope())
 {
-    var dbContext = scope.ServiceProvider.GetRequiredService<MySqlDbContext>();
+    var dbContext = scope.ServiceProvider.GetRequiredService<BaseCoreDbContext>();
     dbContext.Database.EnsureCreated();
 
     var existingAdmin = await dbContext.Users.FirstOrDefaultAsync(u => u.UserName == "admin");

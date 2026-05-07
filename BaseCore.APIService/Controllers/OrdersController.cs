@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using BaseCore.Entities;
+using BaseCore.Repository;
 using BaseCore.Repository.EFCore;
 using System.Security.Claims;
 
@@ -18,15 +20,18 @@ namespace BaseCore.APIService.Controllers
         private readonly IOrderRepositoryEF _orderRepository;
         private readonly IOrderDetailRepositoryEF _orderDetailRepository;
         private readonly IProductRepositoryEF _productRepository;
+        private readonly BaseCoreDbContext _context;
 
         public OrdersController(
             IOrderRepositoryEF orderRepository,
             IOrderDetailRepositoryEF orderDetailRepository,
-            IProductRepositoryEF productRepository)
+            IProductRepositoryEF productRepository,
+            BaseCoreDbContext context)
         {
             _orderRepository = orderRepository;
             _orderDetailRepository = orderDetailRepository;
             _productRepository = productRepository;
+            _context = context;
         }
 
         /// <summary>
@@ -35,11 +40,11 @@ namespace BaseCore.APIService.Controllers
         [HttpGet]
         public async Task<IActionResult> GetMyOrders()
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            if (string.IsNullOrEmpty(userId) || !Guid.TryParse(userId, out var userGuid))
+            var userId = await GetCurrentOrderUserIdAsync();
+            if (string.IsNullOrEmpty(userId))
                 return Unauthorized();
 
-            var orders = await _orderRepository.GetByUserAsync(userGuid);
+            var orders = await _orderRepository.GetByUserAsync(userId);
             return Ok(orders);
         }
 
@@ -63,6 +68,11 @@ namespace BaseCore.APIService.Controllers
             var order = await _orderRepository.GetByIdAsync(id);
             if (order == null) return NotFound(new { message = "Order not found" });
 
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var isAdmin = User.IsInRole("Admin");
+            if (!isAdmin && (string.IsNullOrEmpty(userId) || order.UserId != userId))
+                return Forbid();
+
             var details = await _orderDetailRepository.GetByOrderAsync(id);
             return Ok(new { order, details });
         }
@@ -73,8 +83,8 @@ namespace BaseCore.APIService.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateOrderDto dto)
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            if (string.IsNullOrEmpty(userId) || !Guid.TryParse(userId, out var userGuid))
+            var userId = await GetCurrentOrderUserIdAsync();
+            if (string.IsNullOrEmpty(userId))
                 return Unauthorized();
 
             try
@@ -103,10 +113,10 @@ namespace BaseCore.APIService.Controllers
 
                 var order = new Order
                 {
-                    UserId = userGuid,
+                    UserId = userId,
                     OrderDate = DateTime.Now,
                     TotalAmount = totalAmount,
-                    Status = "Pending",
+                    Status = OrderStatusRules.Pending,
                     ShippingAddress = dto.ShippingAddress ?? ""
                 };
 
@@ -135,7 +145,8 @@ namespace BaseCore.APIService.Controllers
                 catch (Exception detailEx)
                 {
                     // Nếu lỗi khi tạo details hoặc update stock, xóa order đi
-                    Console.Error.WriteLine($"Order detail creation error: {detailEx.Message}");
+                    var detailError = GetExceptionMessage(detailEx);
+                    Console.Error.WriteLine($"Order detail creation error: {detailError}");
                     Console.Error.WriteLine($"Stack trace: {detailEx.StackTrace}");
                     try
                     {
@@ -147,27 +158,64 @@ namespace BaseCore.APIService.Controllers
                         Console.Error.WriteLine($"Failed to rollback order: {deleteEx.Message}");
                         Console.Error.WriteLine($"Stack trace: {deleteEx.StackTrace}");
                     }
-                    return StatusCode(500, new { message = "Error creating order details", error = detailEx.Message });
+                    return StatusCode(500, new { message = "Error creating order details", error = detailError });
                 }
             }
             catch (Exception ex)
             {
                 // Log error and return detailed error message
-                Console.Error.WriteLine($"Order creation error: {ex.Message}");
-                return StatusCode(500, new { message = "Error creating order", error = ex.Message });
+                var error = GetExceptionMessage(ex);
+                Console.Error.WriteLine($"Order creation error: {error}");
+                return StatusCode(500, new { message = "Error creating order", error });
             }
+        }
+
+        private static string GetExceptionMessage(Exception exception)
+        {
+            return exception.GetBaseException().Message;
+        }
+
+        private async Task<string?> GetCurrentOrderUserIdAsync()
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+                return null;
+
+            if (await _context.Users.AnyAsync(user => user.Id == userId))
+                return userId;
+
+            var username = User.FindFirst(ClaimTypes.Name)?.Value;
+            if (string.IsNullOrEmpty(username))
+                return null;
+
+            var matchedUser = await _context.Users
+                .Where(user => user.UserName == username && user.IsActive)
+                .Select(user => user.Id)
+                .FirstOrDefaultAsync();
+
+            return matchedUser;
         }
 
         /// <summary>
         /// Update order status
         /// </summary>
         [HttpPut("{id}/status")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdateStatus(int id, [FromBody] UpdateStatusDto dto)
         {
             var order = await _orderRepository.GetByIdAsync(id);
             if (order == null) return NotFound(new { message = "Order not found" });
 
-            order.Status = dto.Status;
+            if (!OrderStatusRules.TryNormalize(dto.Status, out var normalizedStatus))
+                return BadRequest(new { message = OrderStatusRules.AllowedStatusMessage });
+
+            if (OrderStatusRules.Is(order.Status, OrderStatusRules.Cancelled) && normalizedStatus != OrderStatusRules.Cancelled)
+                return BadRequest(new { message = "Cancelled orders cannot be reopened" });
+
+            if (normalizedStatus == OrderStatusRules.Cancelled && !OrderStatusRules.Is(order.Status, OrderStatusRules.Cancelled))
+                await RestoreStockAsync(id);
+
+            order.Status = normalizedStatus;
             await _orderRepository.UpdateAsync(order);
 
             return Ok(order);
@@ -182,11 +230,28 @@ namespace BaseCore.APIService.Controllers
             var order = await _orderRepository.GetByIdAsync(id);
             if (order == null) return NotFound(new { message = "Order not found" });
 
-            if (order.Status == "Completed")
-                return BadRequest(new { message = "Cannot cancel completed order" });
+            var userId = await GetCurrentOrderUserIdAsync();
+            var isAdmin = User.IsInRole("Admin");
+            if (!isAdmin && (string.IsNullOrEmpty(userId) || order.UserId != userId))
+                return Forbid();
 
-            // Restore stock
-            var details = await _orderDetailRepository.GetByOrderAsync(id);
+            if (OrderStatusRules.Is(order.Status, OrderStatusRules.Cancelled))
+                return Ok(new { message = "Order already cancelled", order });
+
+            if (!isAdmin && !OrderStatusRules.Is(order.Status, OrderStatusRules.Pending))
+                return BadRequest(new { message = "Only pending orders can be cancelled by customer" });
+
+            await RestoreStockAsync(id);
+
+            order.Status = OrderStatusRules.Cancelled;
+            await _orderRepository.UpdateAsync(order);
+
+            return Ok(new { message = "Order cancelled successfully", order });
+        }
+
+        private async Task RestoreStockAsync(int orderId)
+        {
+            var details = await _orderDetailRepository.GetByOrderAsync(orderId);
             foreach (var detail in details)
             {
                 var product = await _productRepository.GetByIdAsync(detail.ProductId);
@@ -196,11 +261,6 @@ namespace BaseCore.APIService.Controllers
                     await _productRepository.UpdateAsync(product);
                 }
             }
-
-            order.Status = "Cancelled";
-            await _orderRepository.UpdateAsync(order);
-
-            return Ok(new { message = "Order cancelled successfully", order });
         }
     }
 

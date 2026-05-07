@@ -29,7 +29,7 @@ namespace BaseCore.Repository.EFCore
 
     public class ManufacturerRepositoryEF : Repository<Manufacturer>, IManufacturerRepositoryEF
     {
-        public ManufacturerRepositoryEF(MySqlDbContext context) : base(context)
+        public ManufacturerRepositoryEF(BaseCoreDbContext context) : base(context)
         {
         }
 
@@ -51,7 +51,7 @@ namespace BaseCore.Repository.EFCore
 
             var totalCount = await query.CountAsync();
             var items = await query
-                .OrderByDescending(x => x.Id)
+                .OrderBy(x => x.Id)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
@@ -61,7 +61,7 @@ namespace BaseCore.Repository.EFCore
 
     public class ProductTypeRepositoryEF : Repository<ProductType>, IProductTypeRepositoryEF
     {
-        public ProductTypeRepositoryEF(MySqlDbContext context) : base(context)
+        public ProductTypeRepositoryEF(BaseCoreDbContext context) : base(context)
         {
         }
 
@@ -93,7 +93,7 @@ namespace BaseCore.Repository.EFCore
 
     public class ProductColorRepositoryEF : Repository<ProductColor>, IProductColorRepositoryEF
     {
-        public ProductColorRepositoryEF(MySqlDbContext context) : base(context)
+        public ProductColorRepositoryEF(BaseCoreDbContext context) : base(context)
         {
         }
 
@@ -123,7 +123,7 @@ namespace BaseCore.Repository.EFCore
 
     public class ProductSizeRepositoryEF : Repository<ProductSize>, IProductSizeRepositoryEF
     {
-        public ProductSizeRepositoryEF(MySqlDbContext context) : base(context)
+        public ProductSizeRepositoryEF(BaseCoreDbContext context) : base(context)
         {
         }
 

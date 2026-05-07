@@ -207,7 +207,7 @@ const Dashboard = () => {
                                 <div className="card-body">
                                     <p>Bảng điều khiển này được tối ưu cho bài toán quản lý cửa hàng đồng hồ.</p>
                                     <ul>
-                                        <li><strong>Danh mục:</strong> Luxury, Sport, Smart, Classic Watches</li>
+                                        <li><strong>Danh mục:</strong> Thương hiệu, Đồng hồ nam, Đồng hồ nữ, Đồng hồ đôi</li>
                                         <li><strong>Thương hiệu:</strong> Rolex, Omega, Seiko và các brand bổ sung</li>
                                         <li><strong>Vận hành:</strong> Theo dõi tồn kho, hóa đơn chờ xử lý, đơn hết hàng</li>
                                         <li><strong>Điều hướng nhanh:</strong> Sản phẩm, Danh mục, Thương hiệu, Hóa đơn</li>

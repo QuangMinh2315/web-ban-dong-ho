@@ -8,18 +8,18 @@ namespace BaseCore.Repository.EFCore
     /// </summary>
     public interface IOrderRepositoryEF : IRepository<Order>
     {
-        Task<List<Order>> GetByUserAsync(Guid userId);
+        Task<List<Order>> GetByUserAsync(string userId);
         Task<Order?> GetWithDetailsAsync(int orderId);
         Task<(List<Order> Orders, int TotalCount)> SearchAsync(string? status, int page, int pageSize);
     }
 
     public class OrderRepositoryEF : Repository<Order>, IOrderRepositoryEF
     {
-        public OrderRepositoryEF(MySqlDbContext context) : base(context)
+        public OrderRepositoryEF(BaseCoreDbContext context) : base(context)
         {
         }
 
-        public async Task<List<Order>> GetByUserAsync(Guid userId)
+        public async Task<List<Order>> GetByUserAsync(string userId)
         {
             return await _dbSet
                 .Where(o => o.UserId == userId)
@@ -65,7 +65,7 @@ namespace BaseCore.Repository.EFCore
 
     public class OrderDetailRepositoryEF : Repository<OrderDetail>, IOrderDetailRepositoryEF
     {
-        public OrderDetailRepositoryEF(MySqlDbContext context) : base(context)
+        public OrderDetailRepositoryEF(BaseCoreDbContext context) : base(context)
         {
         }
 

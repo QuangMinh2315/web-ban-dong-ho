@@ -7,7 +7,7 @@ namespace BaseCore.Services
     public interface IOrderService
     {
         Task<Order> CreateOrderAsync(Order order);
-        Task<List<Order>> GetOrdersByUserIdAsync(System.Guid userId);
+        Task<List<Order>> GetOrdersByUserIdAsync(string userId);
         Task<Order> GetOrderByIdAsync(int id);
     }
 }

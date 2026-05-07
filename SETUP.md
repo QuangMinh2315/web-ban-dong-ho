@@ -1,38 +1,48 @@
 # BaseCore Setup Notes
 
-## 1) Cau hinh ket noi Database o dau?
+## Database
 
-- API service doc connection string tai:
-  - `C:\Users\ADMIN\Documents\Codex\2026-04-23-xin-ch-o\FW\BaseCore\BaseCore.APIService\appsettings.json`
-- Key dang duoc dung:
-  - `ConnectionStrings:MySQL`
-- Cho moi truong Development, ban co the tao them:
-  - `appsettings.Development.json` trong cung thu muc `BaseCore.APIService`
+Runtime database provider is SQL Server.
 
-- Auth service dung MySQL user table va doc connection string tai:
-  - `C:\Users\ADMIN\Documents\Codex\2026-04-23-xin-ch-o\FW\BaseCore\BaseCore.AuthService\appsettings.json`
-  - key: `ConnectionStrings:MySQL`
+Connection strings are read from:
 
-Trong `Program.cs`, phan dang doc connection string:
-- `C:\Users\ADMIN\Documents\Codex\2026-04-23-xin-ch-o\FW\BaseCore\BaseCore.APIService\Program.cs`
-- Dong: `options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));`
+- `BaseCore.APIService/appsettings.json`
+- `BaseCore.AuthService/appsettings.json`
 
-## 2) Cong dich vu khi chay local
+Key:
+
+- `ConnectionStrings:SqlServer`
+
+Default local value for this machine:
+
+```json
+"SqlServer": "Server=DESKTOP-FNMVI5L;Database=basecoresales;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;"
+```
+
+If you use another SQL Server instance, change `Server=DESKTOP-FNMVI5L` to that instance name, for example `Server=localhost\\SQLEXPRESS`.
+
+For runtime and EF Core design-time commands, you can also override the same value with:
+
+```powershell
+$env:BASECORE_SQLSERVER="Server=DESKTOP-FNMVI5L;Database=basecoresales;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;"
+```
+
+## Local Ports
 
 - API Gateway: `http://localhost:5000`
-- API Service (Products/Categories/Orders/Bills): `http://localhost:5001`
+- API Service: `http://localhost:5001`
 - Auth Service: `http://localhost:5002`
-- WebClient (Vite): `http://localhost:3000`
+- WebClient: `http://localhost:3000`
 
-## 3) Script DB mo rong
+## Database Scripts
 
-File script:
-- `C:\Users\ADMIN\Documents\Codex\2026-04-23-xin-ch-o\FW\BaseCore\database\basecore_sales_extended.sql`
+- `recreate-db.sql`: drops and recreates the SQL Server database.
+- `database/watch_theme_seed_update.sql`: optional SQL Server script to insert/update watch-store data.
 
-Script nay bo sung:
-- `producttypes`, `manufacturers`, `productcolors`, `productsizes`
-- Cot FK moi trong `products`:
-  - `ProductTypeId`, `ManufacturerId`, `ColorId`, `SizeId`
+The services call `Database.EnsureCreated()` at startup, so they can create the schema automatically when the configured SQL Server login has permission. Product/category/master data is not seeded from `BaseCoreDbContext`; put the data in SQL Server directly or run the SQL script above.
 
-Neu DB cua ban dang co seed cu (Laptop/Phone...), chay them:
-- `C:\Users\ADMIN\Documents\Codex\2026-04-23-xin-ch-o\FW\BaseCore\database\watch_theme_seed_update.sql`
+To generate or apply EF Core migrations against SQL Server, use `BaseCoreDbContext`:
+
+```powershell
+dotnet ef migrations script -p BaseCore.Repository -s BaseCore.APIService -c BaseCoreDbContext
+```

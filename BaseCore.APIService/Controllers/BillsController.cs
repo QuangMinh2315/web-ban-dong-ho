@@ -49,7 +49,10 @@ namespace BaseCore.APIService.Controllers
                 d.Id,
                 Id_product = d.ProductId,
                 Id_bill = d.OrderId,
+                ProductId = d.ProductId,
+                OrderId = d.OrderId,
                 d.Quantity,
+                UnitPrice = d.UnitPrice,
                 Price = d.UnitPrice,
                 d.Product
             });
@@ -64,9 +67,30 @@ namespace BaseCore.APIService.Controllers
             var bill = await _orderRepository.GetByIdAsync(id);
             if (bill == null) return NotFound(new { message = "Bill not found" });
 
-            bill.Status = dto.Status;
+            if (!OrderStatusRules.TryNormalize(dto.Status, out var normalizedStatus))
+                return BadRequest(new { message = OrderStatusRules.AllowedStatusMessage });
+
+            if (OrderStatusRules.Is(bill.Status, OrderStatusRules.Cancelled) && normalizedStatus != OrderStatusRules.Cancelled)
+                return BadRequest(new { message = "Cancelled bills cannot be reopened" });
+
+            if (normalizedStatus == OrderStatusRules.Cancelled && !OrderStatusRules.Is(bill.Status, OrderStatusRules.Cancelled))
+                await RestoreStockAsync(id);
+
+            bill.Status = normalizedStatus;
             await _orderRepository.UpdateAsync(bill);
             return Ok(bill);
+        }
+
+        private async Task RestoreStockAsync(int billId)
+        {
+            var details = await _orderDetailRepository.GetByOrderAsync(billId);
+            foreach (var detail in details)
+            {
+                if (detail.Product != null)
+                {
+                    detail.Product.Stock += detail.Quantity;
+                }
+            }
         }
     }
 

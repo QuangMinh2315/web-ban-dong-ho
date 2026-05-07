@@ -1,0 +1,13 @@
+C:\PROJECTS\basecore\BaseCore.DTO\bin\Release\net8.0\BaseCore.DTO.deps.json
+C:\PROJECTS\basecore\BaseCore.DTO\bin\Release\net8.0\BaseCore.DTO.dll
+C:\PROJECTS\basecore\BaseCore.DTO\bin\Release\net8.0\BaseCore.DTO.pdb
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\BaseCore.DTO.csproj.AssemblyReference.cache
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\BaseCore.DTO.GeneratedMSBuildEditorConfig.editorconfig
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\BaseCore.DTO.AssemblyInfoInputs.cache
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\BaseCore.DTO.AssemblyInfo.cs
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\BaseCore.DTO.csproj.CoreCompileInputs.cache
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\BaseCore.DTO.sourcelink.json
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\BaseCore.DTO.dll
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\refint\BaseCore.DTO.dll
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\BaseCore.DTO.pdb
+C:\PROJECTS\basecore\BaseCore.DTO\obj\Release\net8.0\ref\BaseCore.DTO.dll

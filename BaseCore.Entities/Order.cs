@@ -7,13 +7,13 @@ namespace BaseCore.Entities
     {
         public int Id { get; set; }
 
-        public Guid UserId { get; set; }
+        public string UserId { get; set; }
 
         public DateTime OrderDate { get; set; } = DateTime.UtcNow;
 
         public decimal TotalAmount { get; set; }
 
-        public string Status { get; set; } // Pending, Completed, Cancelled
+        public string Status { get; set; } // Pending, Shipped, Delivered, Cancelled
 
         public string ShippingAddress { get; set; }
 

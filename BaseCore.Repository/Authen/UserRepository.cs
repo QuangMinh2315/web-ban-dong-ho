@@ -20,9 +20,9 @@ namespace BaseCore.Repository.Authen
 
     public class UserRepository : IUserRepository
     {
-        private readonly MySqlDbContext _context;
+        private readonly BaseCoreDbContext _context;
 
-        public UserRepository(MySqlDbContext context)
+        public UserRepository(BaseCoreDbContext context)
         {
             _context = context;
         }

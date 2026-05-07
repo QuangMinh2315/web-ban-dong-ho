@@ -19,6 +19,7 @@ namespace BaseCore.APIService.Controllers
         private readonly IManufacturerRepositoryEF _manufacturerRepository;
         private readonly IProductColorRepositoryEF _productColorRepository;
         private readonly IProductSizeRepositoryEF _productSizeRepository;
+        private readonly IWebHostEnvironment _environment;
 
         public ProductsController(
             IProductRepositoryEF productRepository,
@@ -26,7 +27,8 @@ namespace BaseCore.APIService.Controllers
             IProductTypeRepositoryEF productTypeRepository,
             IManufacturerRepositoryEF manufacturerRepository,
             IProductColorRepositoryEF productColorRepository,
-            IProductSizeRepositoryEF productSizeRepository)
+            IProductSizeRepositoryEF productSizeRepository,
+            IWebHostEnvironment environment)
         {
             _productRepository = productRepository;
             _categoryRepository = categoryRepository;
@@ -34,6 +36,7 @@ namespace BaseCore.APIService.Controllers
             _manufacturerRepository = manufacturerRepository;
             _productColorRepository = productColorRepository;
             _productSizeRepository = productSizeRepository;
+            _environment = environment;
         }
 
         /// <summary>
@@ -80,6 +83,43 @@ namespace BaseCore.APIService.Controllers
         }
 
         /// <summary>
+        /// Upload product image and return the public file URL
+        /// </summary>
+        [HttpPost("upload-image")]
+        [Authorize]
+        [RequestSizeLimit(5 * 1024 * 1024)]
+        public async Task<IActionResult> UploadImage([FromForm] IFormFile image)
+        {
+            if (image == null || image.Length == 0)
+                return BadRequest(new { message = "Image file is required" });
+
+            if (image.Length > 5 * 1024 * 1024)
+                return BadRequest(new { message = "Image file must be 5MB or smaller" });
+
+            if (string.IsNullOrWhiteSpace(image.ContentType) || !image.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+                return BadRequest(new { message = "Only image files are allowed" });
+
+            var extension = Path.GetExtension(image.FileName).ToLowerInvariant();
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" };
+            if (!allowedExtensions.Contains(extension))
+                return BadRequest(new { message = "Only JPG, PNG, GIF, or WEBP images are allowed" });
+
+            var webRootPath = _environment.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+            var uploadDirectory = Path.Combine(webRootPath, "uploads", "products");
+            Directory.CreateDirectory(uploadDirectory);
+
+            var fileName = $"{Guid.NewGuid():N}{extension}";
+            var filePath = Path.Combine(uploadDirectory, fileName);
+
+            await using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await image.CopyToAsync(stream);
+            }
+
+            return Ok(new { imageUrl = $"/uploads/products/{fileName}" });
+        }
+
+        /// <summary>
         /// Get product by ID
         /// </summary>
         [HttpGet("{id}")]
@@ -123,7 +163,7 @@ namespace BaseCore.APIService.Controllers
                 ManufacturerId = dto.ManufacturerId,
                 ColorId = dto.ColorId,
                 SizeId = dto.SizeId,
-                Description = dto.Description,
+                Description = dto.Description ?? "",
                 ImageUrl = dto.ImageUrl ?? ""
             };
 

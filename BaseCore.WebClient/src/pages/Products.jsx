@@ -1,6 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { productApi, categoryApi, masterDataApi } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
+import { getProductImage, PRODUCT_IMAGE_FALLBACK } from '../utils/productImages';
+import './Products.css';
+
+const getApiErrorMessage = (error, fallback = 'Thao tác thất bại') => {
+    const data = error.response?.data;
+    const status = error.response?.status;
+
+    if (data?.message) return data.message;
+    if (data?.title) return `${data.title}${status ? ` (${status})` : ''}`;
+    if (status) return `${fallback} (${status})`;
+    return error.message || fallback;
+};
 
 const Products = () => {
     const [products, setProducts] = useState([]);
@@ -37,6 +49,9 @@ const Products = () => {
         colorId: '',
         sizeId: '',
     });
+    const [imageFile, setImageFile] = useState(null);
+    const [imagePreview, setImagePreview] = useState('');
+    const [imageInputKey, setImageInputKey] = useState(0);
     const [error, setError] = useState('');
     const { isAdmin } = useAuth();
 
@@ -120,6 +135,7 @@ const Products = () => {
                 colorId: product.colorId || '',
                 sizeId: product.sizeId || '',
             });
+            setImagePreview(product.imageUrl || '');
         } else {
             setEditingProduct(null);
             setFormData({
@@ -134,7 +150,10 @@ const Products = () => {
                 colorId: '',
                 sizeId: '',
             });
+            setImagePreview('');
         }
+        setImageFile(null);
+        setImageInputKey((key) => key + 1);
         setError('');
         setShowModal(true);
     };
@@ -142,7 +161,36 @@ const Products = () => {
     const closeModal = () => {
         setShowModal(false);
         setEditingProduct(null);
+        setImageFile(null);
+        setImagePreview('');
+        setImageInputKey((key) => key + 1);
         setError('');
+    };
+
+    const handleImageChange = (e) => {
+        const file = e.target.files?.[0];
+
+        if (!file) {
+            setImageFile(null);
+            setImagePreview(formData.imageUrl || '');
+            return;
+        }
+
+        if (!file.type.startsWith('image/')) {
+            setError('Vui lòng chọn đúng file ảnh.');
+            e.target.value = '';
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            setError('Ảnh sản phẩm không được vượt quá 5MB.');
+            e.target.value = '';
+            return;
+        }
+
+        setError('');
+        setImageFile(file);
+        setImagePreview(URL.createObjectURL(file));
     };
 
     const handleSubmit = async (e) => {
@@ -154,8 +202,20 @@ const Products = () => {
         }
 
         try {
+            let imageUrl = formData.imageUrl;
+            if (imageFile) {
+                try {
+                    const uploadResponse = await productApi.uploadImage(imageFile);
+                    imageUrl = uploadResponse.data.imageUrl;
+                } catch (uploadError) {
+                    setError(`Upload ảnh thất bại: ${getApiErrorMessage(uploadError)}`);
+                    return;
+                }
+            }
+
             const data = {
                 ...formData,
+                imageUrl,
                 price: parseFloat(formData.price),
                 stock: parseInt(formData.stock),
                 categoryId: parseInt(formData.categoryId),
@@ -174,7 +234,7 @@ const Products = () => {
             closeModal();
             loadProducts();
         } catch (error) {
-            setError(error.response?.data?.message || 'Thao tác thất bại');
+            setError(getApiErrorMessage(error));
         }
     };
 
@@ -202,8 +262,8 @@ const Products = () => {
     };
 
     return (
-        <div className="content-wrapper">
-            <div className="content-header">
+        <div className="products-page">
+            <div className="content-header products-page__header">
                 <div className="container-fluid">
                     <div className="row mb-2">
                         <div className="col-sm-6">
@@ -213,10 +273,10 @@ const Products = () => {
                 </div>
             </div>
 
-            <section className="content">
+            <section className="content products-page__content">
                 <div className="container-fluid">
-                    <div className="card">
-                        <div className="card-header">
+                    <div className="card products-card">
+                        <div className="card-header products-filter-panel">
                             <div className="row">
                                 <div className="col-md-6">
                                     <form onSubmit={handleSearch}>
@@ -351,6 +411,7 @@ const Products = () => {
                                         <thead>
                                             <tr>
                                                 <th>ID</th>
+                                                <th>Ảnh</th>
                                                 <th>Tên</th>
                                                 <th>Danh mục</th>
                                                 <th>Loại</th>
@@ -363,7 +424,7 @@ const Products = () => {
                                         <tbody>
                                             {products.length === 0 ? (
                                                 <tr>
-                                                    <td colSpan={isAdmin() ? 8 : 7} className="text-center">
+                                                    <td colSpan={isAdmin() ? 9 : 8} className="text-center">
                                                         Không có sản phẩm
                                                     </td>
                                                 </tr>
@@ -371,6 +432,17 @@ const Products = () => {
                                                 products.map(product => (
                                                     <tr key={product.id}>
                                                         <td>{product.id}</td>
+                                                        <td>
+                                                            <img
+                                                                src={getProductImage(product)}
+                                                                alt={product.name}
+                                                                className="product-table-image"
+                                                                onError={(event) => {
+                                                                    event.currentTarget.onerror = null;
+                                                                    event.currentTarget.src = PRODUCT_IMAGE_FALLBACK;
+                                                                }}
+                                                            />
+                                                        </td>
                                                         <td>{product.name}</td>
                                                         <td>{product.category?.name}</td>
                                                         <td>{product.productType?.name}</td>
@@ -426,9 +498,9 @@ const Products = () => {
 
             {/* Modal */}
             {showModal && (
-                <div className="modal fade show" style={{ display: 'block' }} tabIndex="-1">
-                    <div className="modal-dialog modal-lg modal-dialog-scrollable">
-                        <div className="modal-content">
+                <div className="modal fade show product-modal" style={{ display: 'block' }} tabIndex="-1">
+                   <div className="modal-dialog modal-lg" style={{ marginTop: '20px' }}>
+                        <div className="modal-content" style={{ maxHeight: '90vh' }}>
                             <div className="modal-header">
                                 <h5 className="modal-title">
                                     {editingProduct ? 'Sửa sản phẩm đồng hồ' : 'Thêm sản phẩm đồng hồ'}
@@ -438,7 +510,7 @@ const Products = () => {
                                 </button>
                             </div>
                             <form onSubmit={handleSubmit}>
-                                <div className="modal-body" style={{ maxHeight: '70vh', overflowY: 'auto' }}>
+                                <div className="modal-body product-modal-body">
                                     {error && <div className="alert alert-danger">{error}</div>}
                                     {categories.length === 0 && (
                                         <div className="alert alert-warning">
@@ -567,14 +639,22 @@ const Products = () => {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="form-group">
-                                        <label>Image URL</label>
+                                    <div className="form-group product-image-upload">
+                                        <label>Ảnh sản phẩm</label>
                                         <input
-                                            type="text"
-                                            className="form-control"
-                                            value={formData.imageUrl}
-                                            onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
+                                            key={imageInputKey}
+                                            type="file"
+                                            className="form-control-file"
+                                            accept="image/*"
+                                            onChange={handleImageChange}
                                         />
+                                        <small className="form-text text-muted">Chọn file JPG, PNG, GIF hoặc WEBP, tối đa 5MB.</small>
+                                        {imagePreview && (
+                                            <div className="product-image-upload__preview">
+                                                <img src={imagePreview} alt="Ảnh sản phẩm" />
+                                                <span>{imageFile ? imageFile.name : 'Ảnh hiện tại'}</span>
+                                            </div>
+                                        )}
                                     </div>
                                     <div className="form-group">
                                         <label>Mô tả</label>
@@ -607,5 +687,11 @@ const Products = () => {
         </div>
     );
 };
+
+// export default Products;
+//             {showModal && <div className="modal-backdrop fade show"></div>}
+//         </div>
+//     );
+// };
 
 export default Products;

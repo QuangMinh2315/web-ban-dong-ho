@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { userApi } from '../services/api';
+import './Users.css';
 
 const Users = () => {
     const [users, setUsers] = useState([]);
@@ -120,7 +121,9 @@ const Users = () => {
             closeModal();
             loadUsers();
         } catch (error) {
-            setError(error.response?.data?.message || 'Thao tác thất bại');
+            const message = error.response?.data?.message;
+            const detail = error.response?.data?.error;
+            setError(detail ? `${message || 'Thao tác thất bại'}: ${detail}` : (message || 'Thao tác thất bại'));
         }
     };
 
@@ -148,7 +151,7 @@ const Users = () => {
     };
 
     return (
-        <div className="content-wrapper">
+        <div className="content-wrapper users-page">
             <div className="content-header">
                 <div className="container-fluid">
                     <div className="row mb-2">
@@ -275,8 +278,8 @@ const Users = () => {
 
             {/* Modal */}
             {showModal && (
-                <div className="modal fade show" style={{ display: 'block' }} tabIndex="-1">
-                    <div className="modal-dialog">
+                <div className="modal fade show users-modal" style={{ display: 'block' }} tabIndex="-1">
+                    <div className="modal-dialog users-modal-dialog">
                         <div className="modal-content">
                             <div className="modal-header">
                                 <h5 className="modal-title">

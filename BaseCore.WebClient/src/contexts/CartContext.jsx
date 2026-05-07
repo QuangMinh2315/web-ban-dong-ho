@@ -27,11 +27,14 @@ export const CartProvider = ({ children }) => {
     const addToCart = useCallback((product, quantity) => {
         setCartItems((prevItems) => {
             const existingItem = prevItems.find((item) => item.productId === product.id);
+            const stock = Number(product.stock || 0);
+            const parsedQuantity = Number(quantity || 1);
+            const requestedQuantity = Math.max(Number.isFinite(parsedQuantity) ? parsedQuantity : 1, 1);
 
             if (existingItem) {
                 return prevItems.map((item) =>
                     item.productId === product.id
-                        ? { ...item, quantity: item.quantity + quantity }
+                        ? { ...item, quantity: stock > 0 ? Math.min(item.quantity + requestedQuantity, stock) : item.quantity + requestedQuantity }
                         : item
                 );
             }
@@ -41,8 +44,8 @@ export const CartProvider = ({ children }) => {
                 productName: product.name,
                 price: product.price,
                 imageUrl: product.imageUrl,
-                quantity: quantity,
-                stock: product.stock,
+                quantity: stock > 0 ? Math.min(requestedQuantity, stock) : requestedQuantity,
+                stock,
             }];
         });
     }, []);
@@ -52,13 +55,23 @@ export const CartProvider = ({ children }) => {
     }, []);
 
     const updateQuantity = useCallback((productId, quantity) => {
-        if (quantity <= 0) {
+        const parsedQuantity = Number(quantity || 0);
+        const requestedQuantity = Number.isFinite(parsedQuantity) ? parsedQuantity : 0;
+
+        if (requestedQuantity <= 0) {
             removeFromCart(productId);
         } else {
             setCartItems((prevItems) =>
-                prevItems.map((item) =>
-                    item.productId === productId ? { ...item, quantity } : item
-                )
+                prevItems.map((item) => {
+                    if (item.productId !== productId) return item;
+
+                    const stock = Number(item.stock || 0);
+                    const nextQuantity = stock > 0
+                        ? Math.min(requestedQuantity, stock)
+                        : requestedQuantity;
+
+                    return { ...item, quantity: nextQuantity };
+                })
             );
         }
     }, [removeFromCart]);

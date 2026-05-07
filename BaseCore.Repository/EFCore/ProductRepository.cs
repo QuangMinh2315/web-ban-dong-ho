@@ -25,7 +25,7 @@ namespace BaseCore.Repository.EFCore
 
     public class ProductRepositoryEF : Repository<Product>, IProductRepositoryEF
     {
-        public ProductRepositoryEF(MySqlDbContext context) : base(context)
+        public ProductRepositoryEF(BaseCoreDbContext context) : base(context)
         {
         }
 

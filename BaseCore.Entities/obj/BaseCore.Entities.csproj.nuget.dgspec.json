@@ -1,23 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Entities\\BaseCore.Entities.csproj": {}
+    "C:\\PROJECTS\\basecore\\BaseCore.Entities\\BaseCore.Entities.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Common\\BaseCore.Common.csproj": {
+    "C:\\PROJECTS\\basecore\\BaseCore.Common\\BaseCore.Common.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Common\\BaseCore.Common.csproj",
+        "projectUniqueName": "C:\\PROJECTS\\basecore\\BaseCore.Common\\BaseCore.Common.csproj",
         "projectName": "BaseCore.Common",
-        "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Common\\BaseCore.Common.csproj",
-        "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Common\\obj\\",
+        "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.Common\\BaseCore.Common.csproj",
+        "packagesPath": "C:\\Users\\lenovo\\.nuget\\packages\\",
+        "outputPath": "C:\\PROJECTS\\basecore\\BaseCore.Common\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
+          "C:\\Program Files\\DevExpress 25.1\\Components\\Offline Packages",
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\ADMIN\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 25.1.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,7 +28,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
+          "C:\\Program Files\\DevExpress 25.1\\Components\\System\\Components\\Packages": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -96,24 +98,26 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.DTO\\BaseCore.DTO.csproj": {
+    "C:\\PROJECTS\\basecore\\BaseCore.DTO\\BaseCore.DTO.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.DTO\\BaseCore.DTO.csproj",
+        "projectUniqueName": "C:\\PROJECTS\\basecore\\BaseCore.DTO\\BaseCore.DTO.csproj",
         "projectName": "BaseCore.DTO",
-        "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.DTO\\BaseCore.DTO.csproj",
-        "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.DTO\\obj\\",
+        "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.DTO\\BaseCore.DTO.csproj",
+        "packagesPath": "C:\\Users\\lenovo\\.nuget\\packages\\",
+        "outputPath": "C:\\PROJECTS\\basecore\\BaseCore.DTO\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
+          "C:\\Program Files\\DevExpress 25.1\\Components\\Offline Packages",
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\ADMIN\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 25.1.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -122,7 +126,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
+          "C:\\Program Files\\DevExpress 25.1\\Components\\System\\Components\\Packages": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -168,24 +172,26 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Entities\\BaseCore.Entities.csproj": {
+    "C:\\PROJECTS\\basecore\\BaseCore.Entities\\BaseCore.Entities.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Entities\\BaseCore.Entities.csproj",
+        "projectUniqueName": "C:\\PROJECTS\\basecore\\BaseCore.Entities\\BaseCore.Entities.csproj",
         "projectName": "BaseCore.Entities",
-        "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Entities\\BaseCore.Entities.csproj",
-        "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Entities\\obj\\",
+        "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.Entities\\BaseCore.Entities.csproj",
+        "packagesPath": "C:\\Users\\lenovo\\.nuget\\packages\\",
+        "outputPath": "C:\\PROJECTS\\basecore\\BaseCore.Entities\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
+          "C:\\Program Files\\DevExpress 25.1\\Components\\Offline Packages",
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\ADMIN\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\DevExpress 25.1.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -194,18 +200,18 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
+          "C:\\Program Files\\DevExpress 25.1\\Components\\System\\Components\\Packages": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Common\\BaseCore.Common.csproj": {
-                "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.Common\\BaseCore.Common.csproj"
+              "C:\\PROJECTS\\basecore\\BaseCore.Common\\BaseCore.Common.csproj": {
+                "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.Common\\BaseCore.Common.csproj"
               },
-              "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.DTO\\BaseCore.DTO.csproj": {
-                "projectPath": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-04-23-xin-ch-o\\FW\\BaseCore\\BaseCore.DTO\\BaseCore.DTO.csproj"
+              "C:\\PROJECTS\\basecore\\BaseCore.DTO\\BaseCore.DTO.csproj": {
+                "projectPath": "C:\\PROJECTS\\basecore\\BaseCore.DTO\\BaseCore.DTO.csproj"
               }
             }
           }
@@ -247,7 +253,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.305/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

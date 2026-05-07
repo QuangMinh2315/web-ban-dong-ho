@@ -1,16 +1,18 @@
+-- SQL Server recreate script for BaseCore Sales.
+-- Run this only when you want to delete all current data.
 
--- Drop existing database
-DROP DATABASE IF EXISTS basecoresales;
+USE master;
+GO
 
--- Create new database
-CREATE DATABASE basecoresales CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE basecoresales;
+IF DB_ID(N'basecoresales') IS NOT NULL
+BEGIN
+    ALTER DATABASE basecoresales SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE basecoresales;
+END
+GO
 
--- Create migration history table
-CREATE TABLE __EFMigrationsHistory (
-    MigrationId varchar(150) CHARACTER SET utf8mb4 NOT NULL,
-    ProductVersion varchar(32) CHARACTER SET utf8mb4 NOT NULL,
-    PRIMARY KEY (MigrationId)
-) CHARACTER SET utf8mb4;
+CREATE DATABASE basecoresales;
+GO
 
-SELECT 'Database recreated successfully' as Status;
+SELECT N'Database recreated successfully' AS [Status];
+GO
